@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño UI 60-30-10 — 3 Pantallas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="switcher" aria-label="Selector de pantallas">
+    <button class="tab-btn active" data-target="p1">Pantalla 1: Saas CRM (Móvil)</button>
+    <button class="tab-btn" data-target="p2">Pantalla 2: Chatbot bobox</button>
+    <button class="tab-btn" data-target="p3">Pantalla 3: Búsqueda Detallada</button>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: BIENVENIDA SAAS CRM (MÓVIL) -->
+    <section id="p1" class="screen active">
+      <div class="phone-frame">
+        <div>
+          <div class="p1-top">
+            <h1 class="p1-title">Bienvenido a Saas CRM</h1>
+            <div class="home-box">
+              <button id="p1HomeBtn" class="home-btn" type="button" title="Inicio">⌂</button>
+              <span class="note-badge">Este es el botón de inicio</span>
+            </div>
+          </div>
+
+          <div class="search-row">
+            <button id="p1SearchBtn" class="search-icon-circle" type="button" title="Buscar">🔍</button>
+            <span class="note-badge">Este es el botón de búsqueda</span>
+          </div>
+
+          <div class="grid-2" style="margin-top: 22px;">
+            <div class="wire-lines">
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line short"></div>
+            </div>
+            <div class="crm-card">CRM</div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 22px;">
+            <div class="metric-card">Métrica</div>
+            <div class="wire-lines">
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line short"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navegación inferior">
+          <button class="nav-item" type="button" title="Opciones">⊞</button>
+          <button id="p1BottomHome" class="nav-item center-home" type="button" title="Inicio">○</button>
+          <button class="nav-item" type="button" title="Atrás">↳</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CHATBOT BOBOX -->
+    <section id="p2" class="screen">
+      <div class="desktop-frame">
+        <div class="p2-header">
+          <h1 class="p2-title">Chatbot : bobox</h1>
+          <div class="p2-actions">
+            <button id="p2HomeBtn" class="home-btn" type="button" title="Ir a Pantalla 1">⌂</button>
+            <button class="nav-item" type="button" title="Menú">☰</button>
+          </div>
+        </div>
+
+        <div class="p2-body">
+          <div>
+            <div class="chat-columns" id="chatContainer">
+              <div id="botCol">
+                <div class="bubble">
+                  <strong>¿Alguna duda?</strong>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+                <div class="bubble">
+                  <strong>Muy bien espero hayas entendido</strong>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+              </div>
+
+              <div id="userCol">
+                <div class="bubble user-bubble">
+                  <strong>Usuario:</strong>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+                <div class="bubble user-bubble">
+                  <strong>Usuario:</strong>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-input-bar">
+              <input id="chatInput" type="text" placeholder="Escribe un mensaje rápido para bobox..." />
+              <button id="sendChatBtn" class="btn-blue" type="button">Enviar</button>
+            </div>
+          </div>
+
+          <aside class="bot-widget">
+            <strong>bobox</strong>
+            <div class="bot-avatar">🤖</div>
+            <p>Hola soy tu asistente bot ¿Quieres charlar?</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: BÚSQUEDA Y RESULTADOS -->
+    <section id="p3" class="screen">
+      <div class="desktop-frame">
+        <div class="p3-top">
+          <div class="search-icon-circle">🔍</div>
+          <input id="searchInput" class="p3-input" type="text" placeholder="Ingresar texto" />
+          <button id="runSearchBtn" class="btn-blue" type="button">Buscar</button>
+        </div>
+
+        <div class="p3-grid">
+          <div class="wire-lines">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line short"></div>
+          </div>
+
+          <div>
+            <div class="result-row">
+              <div class="thumb-box">■</div>
+              <div class="wire-lines">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line short"></div>
+              </div>
+            </div>
+
+            <div class="result-row">
+              <div class="thumb-box">■</div>
+              <div class="wire-lines">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <span id="searchStatus">Barra de acción / detalle activa</span>
+          <span>60 · 30 · 10</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
